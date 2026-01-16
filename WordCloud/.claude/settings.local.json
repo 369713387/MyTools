@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(venv/Scripts/pip:*)",
+      "Bash(venv/Scripts/python:*)",
+      "Bash(start \"\" venv/Scripts/pythonw:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git reset:*)",
+      "Bash(findstr:*)"
+    ]
+  }
+}

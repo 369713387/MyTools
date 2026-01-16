@@ -1,0 +1,28 @@
+{
+  "processing": {
+    "stopwords_file": "data/stopwords.txt",
+    "custom_stopwords": [],
+    "cut_all": false,
+    "hmm": true,
+    "min_word_length": 2,
+    "max_word_length": 20,
+    "min_frequency": 1
+  },
+  "visualization": {
+    "width": 1200,
+    "height": 800,
+    "dpi": 100,
+    "background_color": "white",
+    "font_path": null,
+    "font_size": 12,
+    "color_scheme": "default",
+    "custom_colors": [],
+    "max_words": 200,
+    "relative_scaling": 0.5,
+    "min_font_size": 4,
+    "top_n": 20,
+    "cmap": "YlOrRd"
+  },
+  "output_dir": "outputs",
+  "output_format": "png"
+}
