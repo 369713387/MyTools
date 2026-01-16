@@ -80,14 +80,19 @@ class AppConfig:
 
     def to_json(self, filepath: str) -> None:
         """保存配置到JSON文件"""
-        def convert_enum(obj):
+        def convert_enums(obj):
+            """递归转换对象中的枚举类型为字符串值"""
             if isinstance(obj, Enum):
                 return obj.value
+            elif isinstance(obj, dict):
+                return {k: convert_enums(v) for k, v in obj.items()}
+            elif isinstance(obj, (list, tuple)):
+                return type(obj)(convert_enums(item) for item in obj)
             return obj
 
         with open(filepath, 'w', encoding='utf-8') as f:
             json.dump(
-                {k: convert_enum(v) for k, v in asdict(self).items()},
+                convert_enums(asdict(self)),
                 f,
                 ensure_ascii=False,
                 indent=2
@@ -96,20 +101,38 @@ class AppConfig:
     @classmethod
     def from_json(cls, filepath: str) -> 'AppConfig':
         """从JSON文件加载配置"""
+        def convert_enum_values(obj: dict, enum_fields: dict) -> dict:
+            """将字符串值转换回枚举类型
+
+            Args:
+                obj: 包含枚举字符串值的字典
+                enum_fields: 字段名到枚举类型的映射，如 {'color_scheme': ColorScheme}
+            """
+            result = obj.copy()
+            for field_name, enum_type in enum_fields.items():
+                if field_name in result and result[field_name] is not None:
+                    # 处理可能是列表的情况
+                    if isinstance(result[field_name], list):
+                        continue
+                    try:
+                        result[field_name] = enum_type(result[field_name])
+                    except (ValueError, KeyError):
+                        # 如果值无效，使用枚举的默认值
+                        result[field_name] = list(enum_type)[0]
+            return result
+
         with open(filepath, 'r', encoding='utf-8') as f:
             data = json.load(f)
 
-        # 处理枚举值转换
-        if 'visualization' in data:
-            viz_data = data['visualization']
-            if 'color_scheme' in viz_data:
-                viz_data['color_scheme'] = ColorScheme(viz_data['color_scheme'])
-
-        # 递归处理嵌套的配置对象
+        # 处理 processing 配置
         proc_data = data.get('processing', {})
         processing = ProcessingConfig(**proc_data)
 
+        # 处理 visualization 配置，转换枚举值
         viz_data = data.get('visualization', {})
+        viz_data = convert_enum_values(viz_data, {
+            'color_scheme': ColorScheme
+        })
         visualization = VisualizationConfig(**viz_data)
 
         return cls(
