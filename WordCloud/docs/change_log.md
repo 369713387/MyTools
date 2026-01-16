@@ -4,6 +4,56 @@
 
 ---
 
+## 2026-01-16 - 部署 Spec Kit 工具包
+
+### 改动类型
+- 新功能
+- 配置变更
+
+### 变更文件
+- `CLAUDE.md` - 定义 Spec Kit 斜杠命令配置
+- `.specify/memory/constitution.md` - 项目宪章和开发原则
+- `.specify/scripts/` - 辅助脚本集合
+  - `check-prerequisites.sh` - 检查开发环境依赖
+  - `common.sh` - 通用函数库
+  - `create-new-feature.sh` - 创建新功能分支
+  - `setup-plan.sh` - 设置功能计划文件
+  - `update-claude-md.sh` - 更新 Claude 配置
+- `.specify/templates/` - 开发流程模板
+  - `spec-template.md` - 功能规范模板
+  - `plan-template.md` - 技术实现计划模板
+  - `tasks-template.md` - 任务分解模板
+
+### 改动描述
+部署 GitHub Spec Kit 工具包，引入 Spec-Driven Development（规范驱动开发）方法论。
+
+**Spec Kit 核心功能**：
+1. **结构化开发流程** - 将 AI 编码助手的使用流程化、标准化
+2. **斜杠命令系统**：
+   - `/speckit.constitution` - 建立项目治理原则
+   - `/speckit.specify` - 定义需求（关注"什么"和"为什么"）
+   - `/speckit.plan` - 创建技术实现计划
+   - `/speckit.tasks` - 生成可执行的任务列表
+   - `/speckit.implement` - 执行实现
+   - `/speckit.clarify` - 澄清需求模糊点
+   - `/speckit.analyze` - 一致性分析
+   - `/speckit.checklist` - 质量检查清单
+
+3. **开发阶段支持**：
+   - 0-1 开发（从零生成）
+   - 创意探索（并行方案实现）
+   - 迭代增强（遗留系统现代化）
+
+**安装方式**：
+- 自动初始化命令在 Windows 环境下卡住，采用手动部署方式
+- 已创建完整目录结构和模板文件
+- 已配置项目宪章，适配 WordCloud 项目特性
+
+### 相关提交
+- Commit: 913056a
+
+---
+
 ## 2026-01-16 - 修复配置保存和加载功能的bug
 
 ### 改动类型
