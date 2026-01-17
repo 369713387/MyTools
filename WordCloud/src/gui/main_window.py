@@ -188,6 +188,7 @@ class MainWindow:
 
         ttk.Button(action_frame, text="处理文本", command=self._process_text, width=15).pack(side=tk.LEFT, padx=5)
         ttk.Button(action_frame, text="生成图片", command=self._generate_image, width=15).pack(side=tk.LEFT, padx=5)
+        ttk.Button(action_frame, text="批量处理", command=self._on_batch_click, width=15).pack(side=tk.LEFT, padx=5)
         ttk.Button(action_frame, text="保存配置", command=self._save_config, width=15).pack(side=tk.LEFT, padx=5)
         ttk.Button(action_frame, text="加载配置", command=self._load_config, width=15).pack(side=tk.LEFT, padx=5)
 
@@ -420,3 +421,16 @@ class MainWindow:
             except (json.JSONDecodeError, FileNotFoundError, KeyError, ValueError):
                 # 静默失败，使用默认配置
                 pass
+
+    def _on_batch_click(self) -> None:
+        """处理批量处理按钮点击"""
+        # 更新配置
+        self._update_config_from_ui()
+
+        # 导入并打开批量处理对话框
+        try:
+            from .batch_dialog import BatchDialog
+            dialog = BatchDialog(self.root, self.config)
+            dialog.show()
+        except ImportError as e:
+            messagebox.showerror("错误", f"无法打开批量处理功能: {str(e)}")
