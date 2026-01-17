@@ -479,8 +479,8 @@
 ## Next Steps
 
 1. ~~运行 `/speckit.clarify` 澄清任何模糊点~~ **已完成**
-2. 运行 `/speckit.plan` 创建技术实现计划
-3. 运行 `/speckit.tasks` 生成任务列表
+2. ~~运行 `/speckit.plan` 创建技术实现计划~~ **已完成**
+3. ~~运行 `/speckit.tasks` 生成任务列表~~ **已完成**
 4. 运行 `/speckit.implement` 执行实现
 
 ---
