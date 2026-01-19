@@ -1,6 +1,7 @@
 """配置模块 - 定义应用配置数据类"""
 
 from dataclasses import dataclass, field, asdict
+from pathlib import Path
 from typing import List, Optional, Dict
 from enum import Enum
 import json
@@ -121,11 +122,19 @@ class AppConfig:
                         result[field_name] = list(enum_type)[0]
             return result
 
+        config_path = Path(filepath)
         with open(filepath, 'r', encoding='utf-8') as f:
             data = json.load(f)
 
         # 处理 processing 配置
         proc_data = data.get('processing', {})
+        # 将相对路径转换为绝对路径
+        if proc_data.get('stopwords_file'):
+            stopwords_path = Path(proc_data['stopwords_file'])
+            if not stopwords_path.is_absolute():
+                # 假设停用词路径相对于项目根目录
+                project_root = config_path.resolve().parent.parent.parent
+                proc_data['stopwords_file'] = str(project_root / stopwords_path)
         processing = ProcessingConfig(**proc_data)
 
         # 处理 visualization 配置，转换枚举值
@@ -133,6 +142,13 @@ class AppConfig:
         viz_data = convert_enum_values(viz_data, {
             'color_scheme': ColorScheme
         })
+        # 将相对字体路径转换为绝对路径
+        if viz_data.get('font_path'):
+            font_path = Path(viz_data['font_path'])
+            if not font_path.is_absolute():
+                # 假设字体路径相对于项目根目录（配置文件的父目录的父目录的父目录）
+                project_root = config_path.resolve().parent.parent.parent
+                viz_data['font_path'] = str(project_root / font_path)
         visualization = VisualizationConfig(**viz_data)
 
         return cls(

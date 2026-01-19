@@ -9,6 +9,7 @@ from typing import List, Optional
 
 from ..core.text_processor import TextProcessor
 from ..core.visualizer import Visualizer
+from ..core.config import VisualizationType
 from ..model.batch_config import BatchConfig
 from ..model.file_item import FileItem
 from ..model.process_state import ProcessState
@@ -239,7 +240,7 @@ class BatchProcessor:
 
             visualizer.generate(
                 word_freq,
-                None,  # VisualizationType 不使用
+                VisualizationType.WORD_CLOUD,
                 str(output_path)
             )
 

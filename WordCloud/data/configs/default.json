@@ -13,7 +13,7 @@
     "height": 800,
     "dpi": 100,
     "background_color": "white",
-    "font_path": null,
+    "font_path": "font/BaoCanMouHuiTingShouXieTi2.0-2.ttf",
     "font_size": 12,
     "color_scheme": "default",
     "custom_colors": [],

@@ -8,7 +8,14 @@
       "Bash(git add:*)",
       "Bash(git commit:*)",
       "Bash(git reset:*)",
-      "Bash(findstr:*)"
+      "Bash(findstr:*)",
+      "Bash(uv:*)",
+      "Bash(pip install:*)",
+      "Bash(\"C:\\\\Users\\\\wuyifeng01\\\\.local\\\\bin\\\\specify.exe\" init:*)",
+      "Bash(powershell.exe:*)",
+      "Bash(uvx:*)",
+      "Bash(git restore:*)",
+      "Bash(git checkout:*)"
     ]
   }
 }
